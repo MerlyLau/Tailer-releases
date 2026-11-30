@@ -1,6 +1,6 @@
 # Tailer
 
-[Official website](https://tailer.tech/) · [GitHub Releases](https://github.com/MerlyLau/Logpad-releases/releases)
+[Official website](https://tailer.tech/) · [GitHub Releases](https://github.com/MerlyLau/Tailer-releases/releases)
 
 **Current version 0.3.0**
 
