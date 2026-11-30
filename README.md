@@ -1,6 +1,6 @@
 # Tailer
 
-[Official website](https://tailer.tech/) · [GitHub Releases](https://github.com/MerlyLau/Tailer-releases/releases)
+Official website [https://tailer.tech/](https://tailer.tech/) · [GitHub Releases](https://github.com/MerlyLau/Tailer-releases/releases)
 
 **Current version 0.3.0**
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Windows | Recommended installer (x64) | [Tailer_0.3.0_x64-setup.exe](https://tailer.tech/releases/Tailer_0.3.0_x64-setup.exe) |
 | Ubuntu (.deb) | Ubuntu 22.04 and newer (amd64) | [Tailer_0.3.0_amd64.deb](https://tailer.tech/releases/Tailer_0.3.0_amd64.deb) |
-| Ubuntu Snap | Ubuntu 20.04 and newer (amd64) | [logpad_0.3.0_amd64.snap](https://tailer.tech/releases/logpad_0.3.0_amd64.snap) |
+| Ubuntu Snap | Ubuntu 20.04 and newer (amd64) | [Tailer_0.3.0_amd64.snap](https://github.com/MerlyLau/Tailer-releases/releases/download/v0.3.0/Tailer_0.3.0_amd64.snap) |
 
 ## Installation
 
@@ -31,13 +31,13 @@ sudo apt remove tailer
 ### Ubuntu Snap
 
 ```bash
-sudo snap install --dangerous ./logpad_0.3.0_amd64.snap
+sudo snap install --dangerous ./Tailer_0.3.0_amd64.snap
 ```
 
 To update an existing Snap installation:
 
 ```bash
-sudo snap refresh --amend ./logpad_0.3.0_amd64.snap
+sudo snap refresh --amend ./Tailer_0.3.0_amd64.snap
 ```
 
 To uninstall the Snap package:
