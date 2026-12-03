@@ -2,15 +2,15 @@
 
 Official website [https://tailer.tech/](https://tailer.tech/) · [GitHub Releases](https://github.com/MerlyLau/Tailer-releases/releases)
 
-**Current version 0.3.0**
+**Current version 0.3.2**
 
 ## Download
 
 | Platform | Requirements | Download |
 | --- | --- | --- |
-| Windows | Recommended installer (x64) | [Tailer_0.3.0_x64-setup.exe](https://tailer.tech/releases/Tailer_0.3.0_x64-setup.exe) |
-| Ubuntu (.deb) | Ubuntu 22.04 and newer (amd64) | [Tailer_0.3.0_amd64.deb](https://tailer.tech/releases/Tailer_0.3.0_amd64.deb) |
-| Ubuntu Snap | Ubuntu 20.04 and newer (amd64) | [Tailer_0.3.0_amd64.snap](https://github.com/MerlyLau/Tailer-releases/releases/download/v0.3.0/Tailer_0.3.0_amd64.snap) |
+| Windows | Recommended installer (x64) | [Tailer_0.3.2_x64-setup.exe](https://tailer.tech/releases/Tailer_0.3.2_x64-setup.exe) |
+| Ubuntu (.deb) | Ubuntu 22.04 and newer (amd64) | [Tailer_0.3.2_amd64.deb](https://tailer.tech/releases/Tailer_0.3.2_amd64.deb) |
+| Ubuntu Snap | Ubuntu 20.04 and newer (amd64) | [Tailer_0.3.2_amd64.snap](https://tailer.tech/releases/Tailer_0.3.2_amd64.snap) |
 
 ## Installation
 
@@ -19,7 +19,7 @@ On Windows, open the installer. On Ubuntu, run the command for the package you d
 ### Ubuntu (.deb)
 
 ```bash
-sudo apt install ./Tailer_0.3.0_amd64.deb
+sudo apt install ./Tailer_0.3.2_amd64.deb
 ```
 
 To uninstall the deb package:
@@ -31,19 +31,15 @@ sudo apt remove tailer
 ### Ubuntu Snap
 
 ```bash
-sudo snap install --dangerous ./Tailer_0.3.0_amd64.snap
+sudo snap install --dangerous ./Tailer_0.3.2_amd64.snap
 ```
 
-To update an existing Snap installation:
-
-```bash
-sudo snap refresh --amend ./Tailer_0.3.0_amd64.snap
-```
+Run the same command to update a local Tailer Snap. If you have the earlier Snap, Tailer installs separately and the earlier app keeps its settings.
 
 To uninstall the Snap package:
 
 ```bash
-sudo snap remove logpad
+sudo snap remove tailer
 ```
 
 ## Overview

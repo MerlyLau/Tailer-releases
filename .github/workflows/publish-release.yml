@@ -1,0 +1,51 @@
+name: Publish Tailer release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download and verify official packages
+        shell: bash
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version="${GITHUB_REF_NAME#v}"
+          notes="$RUNNER_TEMP/release-notes.md"
+          git for-each-ref --format='%(contents)' "$GITHUB_REF" > "$notes"
+          mkdir -p "$RUNNER_TEMP/tailer-packages"
+          cd "$RUNNER_TEMP/tailer-packages"
+
+          for package in "Tailer_${version}_x64-setup.exe" "Tailer_${version}_amd64.deb" "Tailer_${version}_amd64.snap"; do
+            digest=$(awk -F ' *[|] *' -v package="$package" '$2 == package { print $3 }' "$notes")
+            if [[ ! "$digest" =~ ^[a-f0-9]{64}$ ]]; then
+              echo "Missing SHA-256 for $package in the release tag notes" >&2
+              exit 1
+            fi
+            curl --fail --location --proto '=https' --retry 2 --connect-timeout 15 --max-time 600 \
+              --output "$package" "https://tailer.tech/releases/$package"
+            printf '%s  %s\n' "$digest" "$package" | sha256sum --check --strict
+          done
+
+      - name: Publish verified packages
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          cd "$RUNNER_TEMP/tailer-packages"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --latest --title "Tailer $version" --notes-file "$RUNNER_TEMP/release-notes.md" \
+            "Tailer_${version}_x64-setup.exe" "Tailer_${version}_amd64.deb" "Tailer_${version}_amd64.snap"
